@@ -1,0 +1,429 @@
+
+/* =========================================
+   PERSONALISATION SETTINGS
+   Make It Yours — IMD318 Portfolio
+   ========================================= */
+
+/* ================= COLOUR VARIABLES ================= */
+
+:root {
+    --set-red: #74373e;
+    --set-dark-red: #31090e;
+    --set-gold: #e5c39b;
+    --set-cream: #faf3e7;
+    --set-border: #b9aa9b;
+    --set-text: #74373e;
+    --set-muted: #8b8176;
+    --set-button: #f1e6dc;
+    --set-panel: #faf3e7;
+}
+
+/* ================= FLOATING SETTINGS BUTTON ================= */
+
+.settings-toggle {
+    position: fixed;
+
+    right: 22px;
+    bottom: 90px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #31090e;
+    color: #e5c39b;
+
+    border: 1px solid #b69265;
+    border-radius: 50%;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    z-index: 9997;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.settings-toggle:hover {
+    transform: rotate(45deg);
+    background: #74373e;
+}
+
+/* ================= SETTINGS PANEL ================= */
+
+.settings-panel {
+    position: fixed;
+
+    top: 50%;
+    right: 20px;
+
+    width: 310px;
+    max-width: calc(100vw - 40px);
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 24px 20px;
+
+    background: var(--set-panel);
+    color: var(--set-text);
+
+    border: 1px solid var(--set-border);
+    border-radius: 8px;
+
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+
+    z-index: 9999;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    transform: translate(120%, -50%);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.settings-panel.active {
+    transform: translate(0, -50%);
+
+    opacity: 1;
+    visibility: visible;
+}
+
+.settings-panel,
+.settings-panel * {
+    box-sizing: border-box;
+}
+
+/* ================= PANEL HEADER ================= */
+
+.settings-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 20px;
+
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid var(--set-border);
+}
+
+.settings-header h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 27px;
+    font-weight: bold;
+
+    letter-spacing: -0.5px;
+
+    color: var(--set-text);
+
+    margin: 0;
+}
+
+.settings-close {
+    background: transparent;
+
+    border: none;
+
+    color: var(--set-text);
+
+    font-size: 27px;
+
+    cursor: pointer;
+
+    padding: 0 5px;
+
+    line-height: 1;
+}
+
+.settings-close:hover {
+    transform: rotate(90deg);
+    transition: transform 0.3s ease;
+}
+
+/* ================= SETTINGS GROUP ================= */
+
+.settings-group {
+    margin-bottom: 26px;
+}
+
+.settings-label {
+    display: block;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 12px;
+
+    font-weight: normal;
+
+    letter-spacing: 1.5px;
+
+    color: var(--set-muted);
+
+    margin: 0 0 13px;
+}
+
+/* ================= BUTTON ARRANGEMENT ================= */
+
+.settings-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+}
+
+.settings-row.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* ================= SETTINGS BUTTONS ================= */
+
+.settings-option {
+    min-height: 43px;
+
+    padding: 10px 8px;
+
+    background: var(--set-button);
+
+    border: 1px solid var(--set-border);
+    border-radius: 6px;
+
+    color: var(--set-text);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 13px;
+    font-weight: normal;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.settings-option:hover {
+    border-color: #74373e;
+
+    transform: translateY(-2px);
+}
+
+.settings-option.active {
+    background: #74373e;
+
+    color: #fff8ef;
+
+    border-color: #74373e;
+}
+
+.settings-option:focus-visible,
+.settings-close:focus-visible,
+.settings-toggle:focus-visible,
+.settings-reset:focus-visible {
+    outline: 2px solid #b69265;
+    outline-offset: 3px;
+}
+
+/* ================= TEXT SIZE INDICATOR ================= */
+
+.settings-size-display {
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--set-muted);
+
+    margin: 16px 0 0;
+}
+
+/* ================= RESET BUTTON ================= */
+
+.settings-reset {
+    width: 100%;
+
+    padding: 13px;
+
+    background: transparent;
+
+    color: var(--set-text);
+
+    border: 1px solid var(--set-border);
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.settings-reset:hover {
+    background: #74373e;
+
+    color: #fff8ef;
+}
+
+/* ================= SETTINGS FOOTER ================= */
+
+.settings-footer {
+    text-align: center;
+
+    font-size: 11px;
+
+    color: var(--set-muted);
+
+    margin: 18px 0 0;
+
+    line-height: 1.6;
+}
+
+/* ================= DARK MODE ================= */
+
+body.portfolio-dark {
+    --set-panel: #32171a;
+    --set-text: #e5c39b;
+    --set-muted: #c4b1a2;
+    --set-border: #74544f;
+    --set-button: #422528;
+
+    background-color: #18090b !important;
+
+    color: #f5e8d8 !important;
+}
+
+body.portfolio-dark .portfolio-dark-surface {
+    background-color: #210d10 !important;
+
+    background-image: none !important;
+
+    color: #f5e8d8 !important;
+
+    border-color: #74544f !important;
+}
+
+body.portfolio-dark .portfolio-dark-text {
+    color: #f5e8d8 !important;
+}
+
+body.portfolio-dark .portfolio-dark-accent {
+    color: #e5c39b !important;
+}
+
+/* ================= STARDUST EFFECT ================= */
+
+.settings-stardust {
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 9990;
+}
+
+.settings-star {
+    position: absolute;
+
+    bottom: -30px;
+
+    color: #d4af76;
+
+    font-family: Georgia, serif;
+
+    opacity: 0;
+
+    text-shadow: 0 0 10px rgba(229,195,155,0.7);
+
+    animation-name: settingsStarFloat;
+
+    animation-timing-function: linear;
+
+    animation-iteration-count: infinite;
+}
+
+@keyframes settingsStarFloat {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.6;
+    }
+
+    75% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+
+}
+
+.settings-stardust.disabled {
+    display: none;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+
+    .settings-toggle {
+        right: 15px;
+        bottom: 80px;
+
+        width: 43px;
+        height: 43px;
+    }
+
+    .settings-panel {
+        right: 10px;
+
+        width: 300px;
+
+        max-width: calc(100vw - 20px);
+
+        padding: 20px 16px;
+    }
+
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .settings-panel,
+    .settings-toggle,
+    .settings-option {
+        transition: none;
+    }
+
+    .settings-star {
+        animation: none !important;
+        display: none;
+    }
+
+}
